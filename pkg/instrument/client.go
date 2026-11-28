@@ -21,7 +21,6 @@ import (
 	promexp "go.opentelemetry.io/otel/exporters/prometheus"
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutmetric"
 	"go.opentelemetry.io/otel/exporters/stdout/stdouttrace"
-	"go.opentelemetry.io/otel/log/global"
 	logNoop "go.opentelemetry.io/otel/log/noop"
 	metricNoop "go.opentelemetry.io/otel/metric/noop"
 	"go.opentelemetry.io/otel/propagation"
@@ -86,7 +85,7 @@ func New(ctx context.Context) (Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	global.SetLoggerProvider(loggerProvider)
+	otel.SetLoggerProvider(loggerProvider)
 
 	meterProvider, err := newMeterProvider(ctx, defaultResource)
 	if err != nil {
