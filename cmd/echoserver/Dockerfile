@@ -5,7 +5,7 @@ RUN go mod download
 COPY . .
 RUN export CGO_ENABLED=0 && make build
 
-FROM alpine:3.24.3
+FROM alpine:3.24.4
 RUN apk update && apk add --no-cache ca-certificates
 RUN mkdir /echoserver
 COPY --from=build /echoserver/bin/echoserver /echoserver
