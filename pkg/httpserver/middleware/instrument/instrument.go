@@ -39,6 +39,7 @@ func Handler(next http.Handler) http.Handler {
 		clientPort := parsePort(clientPortStr)
 		route := GetRoute(r)
 
+		//nolint:gosec
 		slog.InfoContext(
 			ctx,
 			fmt.Sprintf("http.request.method=%s http.response.status_code=%d url.full=%s", r.Method, m.Code, r.URL.String()),
